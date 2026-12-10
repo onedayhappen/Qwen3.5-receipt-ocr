@@ -1,4 +1,4 @@
-"""仅依赖 CPU 的票据 schema、评估和可验证奖励。"""
+"""票据字段契约、评估指标和可验证奖励。"""
 
 from .schema import RECEIPT_FIELDS, get_schema, register_schema, validate_output
 from .prompts import build_prompt

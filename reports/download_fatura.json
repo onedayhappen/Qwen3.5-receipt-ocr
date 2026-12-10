@@ -1,22 +1,40 @@
 {
   "source": "FATURA",
-  "status": "incomplete_network_timeout",
+  "status": "aborted_by_user_partial_removed",
   "verified_download": false,
   "official_size": 690717658,
   "official_md5": "4c9404462f22c5241eb1a290a02eb2a2",
   "source_url": "https://zenodo.org/records/10371464",
   "attempted_urls": ["https://zenodo.org/api/records/10371464/files/FATURA2.zip/content", "https://zenodo.org/records/10371464/files/FATURA2.zip?download=1"],
-  "chunk_files": 24,
-  "complete_4MiB_chunks": 20,
-  "cached_chunk_bytes": 90964852,
-  "chunk_directory": "data/raw/fatura-chunks",
-  "last_error": "curl 28 timeout after 180 seconds for range 62914560-67108863; 4031348 of 4194304 bytes received",
+  "local_partial_state": {
+    "removed_at": "2026-11-20T08:45:00+00:00",
+    "removed_paths": ["data/raw/fatura-chunks", "data/raw/FATURA2.zip.part"],
+    "removed_bytes": 294682432,
+    "remaining_local_fatura_files": 0,
+    "reason": "user decision: field coverage is not the current bottleneck; no real ground truth exists for the 7 unmapped fields"
+  },
+  "previous_attempts": [
+    {
+      "status": "incomplete_network_timeout",
+      "chunk_files": 24,
+      "complete_4MiB_chunks": 20,
+      "cached_chunk_bytes": 90964852,
+      "last_error": "curl 28 timeout after 180 seconds for range 62914560-67108863; 4031348 of 4194304 bytes received"
+    },
+    {
+      "status": "incomplete_network_timeout",
+      "complete_4MiB_chunks_at_abort": 59,
+      "cached_bytes_at_abort": 265200000,
+      "observed_aggregate_throughput": "~200 KB/s with 8 parallel range workers",
+      "last_error": "range 192937984-197132287 failed twice; retries exhausted by user abort"
+    }
+  ],
   "archive_assembled": false,
   "official_md5_verified": false,
   "extracted_for_training": false,
   "included_in_current_training_data": false,
   "license": "CC-BY-4.0",
   "attribution": "Mahmoud Limam, Marwa Dhiaf and Yousri Kessentini (2023)",
-  "next_step": "Resume or supply full official FATURA2.zip; validate official MD5, safely extract, verify actual Original_Format/CSV layout before strict conversion",
-  "limitation": "HTTP HEAD success and completed chunk sizes do not establish full dataset integrity"
+  "next_step": "Re-download from the official Zenodo record when field coverage becomes the priority; validate official MD5 before extraction, then audit TABLE=[[{}]] placeholders before any mixed training",
+  "limitation": "Dataset integrity requires the complete archive to match the official MD5."
 }

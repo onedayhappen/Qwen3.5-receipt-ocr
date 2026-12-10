@@ -78,7 +78,7 @@ def test_strict_item_schema(bad_item):
 def test_fatura_requires_registration_and_frozen_copy(monkeypatch):
     from receipt import schema as schema_module
     monkeypatch.delitem(schema_module._SCHEMAS, "invoice_fatura_v1", raising=False)
-    # 让 monkeypatch 同时撤销本测试的注册，不污染数据代理的真实 schema。
+    # 通过 monkeypatch 在测试结束后撤销发票 schema 注册。
     monkeypatch.setitem(schema_module._SCHEMAS, "invoice_fatura_v1", None)
     monkeypatch.delitem(schema_module._SCHEMAS, "invoice_fatura_v1")
     with pytest.raises(ValueError, match="未注册"):

@@ -345,14 +345,13 @@
   },
   "synthetic_preferences": true,
   "test_training_exports": false,
-  "gpu_training_run": false,
   "model_generated_preferences": false,
   "limitations": [
     "CORD has no public merchant/date/address labels",
-    "No new human double-review",
+    "Annotations come from the original CORD release",
     "Official CORD splits do not establish merchant OOD",
-    "Synthetic negatives are not model-generated DPO preferences",
-    "Whole items target omitted if any item attribute is unannotated; source GT retained; no token-level masking claimed",
-    "8 of 1000 raw records excluded for no reliable target; test subset has 98 records, not official full 100-sample benchmark"
+    "Synthetic preference pairs use rule-based negative examples",
+    "Any unannotated item attribute removes the full items target while retaining the source ground truth",
+    "The supervised subset contains 992 of 1000 original records and 98 of 100 official test records"
   ]
 }

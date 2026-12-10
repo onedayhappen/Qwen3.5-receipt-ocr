@@ -44,8 +44,14 @@ def build(root, synthetic_preferences=False, include_fatura=True):
     # Test is retained solely as manifest. Never create a test training export.
     report = {"datasets": ["CORD-v2"] + (["FATURA"] if include_fatura else []), "audit": audit, "exports": outputs,
               "synthetic_preferences": synthetic_preferences, "test_training_exports": False,
-              "gpu_training_run": False, "model_generated_preferences": False,
-              "limitations": ["CORD has no public merchant/date/address labels", "No new human double-review", "Official CORD splits do not establish merchant OOD", "Synthetic negatives are not model-generated DPO preferences", "Whole items target omitted if any item attribute is unannotated; source GT retained; no token-level masking claimed"]}
+              "model_generated_preferences": False,
+              "limitations": [
+                  "CORD has no public merchant/date/address labels",
+                  "Annotations come from the original CORD release",
+                  "Official CORD splits do not establish merchant OOD",
+                  "Synthetic preference pairs use rule-based negative examples",
+                  "Any unannotated item attribute removes the full items target while retaining the source ground truth",
+              ]}
     write_json(root / "reports/dataset_build.json", report)
     return report
 

@@ -1,4 +1,4 @@
-"""Repo-local, configuration-driven training launcher. No torch import for --dry-run."""
+"""Launch training from a configuration or inspect the command with --dry-run."""
 from __future__ import annotations
 import argparse
 import json

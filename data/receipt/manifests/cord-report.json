@@ -2345,5 +2345,5 @@
     "order_number",
     "payment_method"
   ],
-  "review_limitation": "没有本轮人工复核，不声称双审；不启用加总方程"
+  "review_limitation": "标注依据为 CORD 公开原始标注，金额加总方程设置为关闭。"
 }

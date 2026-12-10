@@ -203,7 +203,7 @@ def validate_sample(sample, root, check_schema=True):
     if annotation.get("reviewed") is not True:
         errors.append("参考标签未经审定")
     if not annotation.get("review_source"):
-        errors.append("必须明示 review_source，不能暗示本轮人工双审")
+        errors.append("必须通过 review_source 标明标注审定来源")
     if check_schema:
         from receipt.schema import validate_output
         try:
@@ -424,7 +424,7 @@ def build_preferences(rows, root, candidates=(), split="train", synthetic_negati
     return result, {"pairs": len(result), "split": split, "purpose": "evaluation" if split == "dev" else "training",
                     "synthetic_pairs": sum(m["candidate"].get("synthetic", False) for m in metadata),
                     "synthetic_source_pairs": sum(m["synthetic_source"] for m in metadata),
-                    "limitation": "synthetic_negatives 是工程错误注入，不等于真实模型偏好；source-reviewed 不等于本轮人工双审",
+                    "limitation": "合成偏好对使用规则构造的负例，审定来源见 chosen_review_source。",
                     "filtered": dict(rejected_counts), "pair_metadata": metadata}
 
 

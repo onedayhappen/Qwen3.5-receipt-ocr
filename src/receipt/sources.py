@@ -88,7 +88,7 @@ def cord_target(raw):
                   "price_basis": "line",
                   "subtotal_equation": None, "total_equation": None, "reviewed": True,
                   "review_source": "cord_public_source_gt", "human_reviewed_this_round": False,
-                  "review_limitation": "公开源 GT；本轮未人工复核，更非本轮双审",
+                  "review_limitation": "标注依据为 CORD 公开原始标注。",
                   "price_basis_source": "CORD official category definition: menu.price is total price of menu",
                   "items_projection": "flatten_menu_and_sub_in_source_order; hierarchy retained in source_gt"}
     return truth, annotation, used
@@ -196,7 +196,7 @@ def prepare_cord(input_dir, output_dir, explicit_split=None):
                    "subtotal_group_aliases": ["subtotal", "sub_total"],
                    "nested_items": "menu.sub flattened; original hierarchy retained in source_gt",
                    "unverified_mappings": ["merchant_name", "address", "date", "phone", "time", "order_number", "payment_method"],
-                   "review_limitation": "没有本轮人工复核，不声称双审；不启用加总方程"})
+                   "review_limitation": "标注依据为 CORD 公开原始标注，金额加总方程设置为关闭。"})
     write_json(Path(output_dir) / "manifests/cord-report.json", report)
     if report["errors"]:
         raise ValueError(f"CORD 转换后审计失败: {report['errors'][:5]}")
@@ -331,7 +331,7 @@ def prepare_fatura(input_dir, output_dir, split_mode="strict", seed=42):
                      "annotation": {"field_status": statuses, "items_complete": False, "price_basis": "unknown",
                                     "subtotal_equation": None, "total_equation": None, "reviewed": True,
                                     "review_source": "fatura_public_source_gt", "human_reviewed_this_round": False,
-                                    "review_limitation": "源公开标注；本轮未人工复核，bbox 保存在 source_gt"},
+                                    "review_limitation": "标注依据为 FATURA 公开原始标注，bbox 保存在 source_gt。"},
                      "provenance": {"source": "FATURA", "source_gt": source_gt, "source_file": identity,
                                     "mapping_version": "fatura_original_format_v1", "bbox_preserved": True,
                                     "schema_fields": frozen, "schema_source_split": "train", "legacy_split": record["legacy_split"],

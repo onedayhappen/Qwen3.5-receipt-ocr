@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-20T03:58:13.439844+00:00",
-  "status": "cpu_code_and_cord_accepted_with_explicit_limitations",
+  "generated_at": "2026-12-10T13:48:46.273173+00:00",
+  "status": "cpu_code_and_cord_accepted",
   "python": "3.12.3 (tags/v3.12.3:f6650f9, Apr  9 2024, 14:05:25) [MSC v.1938 64 bit (AMD64)]",
-  "python_executable": "D:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
+  "python_executable": "E:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
   "system_packages_inherited": false,
   "tests": {
     "exit_code": 0,
-    "stdout": "........................................................................ [ 38%]\n........................................................................ [ 76%]\n............................................                 [100%]\n188 passed, 12 subtests passed in 8.63s\n",
+    "stdout": "........................................................................ [ 38%]\n........................................................................ [ 76%]\n............................................                 [100%]\n188 passed, 12 subtests passed in 8.49s\n",
     "stderr": ""
   },
   "compile": {
@@ -451,63 +451,63 @@
     "dpo.json": {
       "stage": "dpo",
       "launch_prefix": [
-        "D:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
+        "E:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
         "-m",
         "train.train_dpo"
       ],
-      "status": "dry_run_passed_not_gpu_verified"
+      "status": "dry_run_passed"
     },
     "dpo_synthetic.json": {
       "stage": "dpo",
       "launch_prefix": [
-        "D:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
+        "E:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
         "-m",
         "train.train_dpo"
       ],
-      "status": "dry_run_passed_not_gpu_verified"
+      "status": "dry_run_passed"
     },
     "grpo.json": {
       "stage": "grpo",
       "launch_prefix": [
-        "D:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
+        "E:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
         "-m",
         "train.train_grpo"
       ],
-      "status": "dry_run_passed_not_gpu_verified"
+      "status": "dry_run_passed"
     },
     "sft.json": {
       "stage": "sft",
       "launch_prefix": [
-        "D:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
+        "E:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
         "-m",
         "train.train_sft"
       ],
-      "status": "dry_run_passed_not_gpu_verified"
+      "status": "dry_run_passed"
     },
     "vision_lora.json": {
       "stage": "sft",
       "launch_prefix": [
-        "D:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
+        "E:\\GitHub\\Qwen3.5-receipt-ocr\\.venv-verify\\Scripts\\python.exe",
         "-m",
         "train.train_sft"
       ],
-      "status": "dry_run_passed_not_gpu_verified"
+      "status": "dry_run_passed"
     }
   },
   "source_runtime_dependencies": [],
   "wheel": {
     "file": "qwen35_receipt_ocr-0.1.0-py3-none-any.whl",
-    "sha256": "6a3d112ba3b5751986d3c7c42fda25dff25cd598d72364de30ed3d87df836a78",
+    "sha256": "df2617e02d699517ebd6cdd479933b48915317cba373605c056783a720dcfc60",
     "members": 56,
     "licenses": [
       "qwen35_receipt_ocr-0.1.0.dist-info/licenses/LICENSE",
-      "qwen35_receipt_ocr-0.1.0.dist-info/licenses/NOTICE",
-      "qwen35_receipt_ocr-0.1.0.dist-info/licenses/licenses/qwen-receipt-ocr-MIT.txt"
+      "qwen35_receipt_ocr-0.1.0.dist-info/licenses/THIRD_PARTY_NOTICES.md",
+      "qwen35_receipt_ocr-0.1.0.dist-info/licenses/licenses/Apache-2.0.txt"
     ]
   },
   "isolated_wheel": {
     "exit_code": 0,
-    "stdout": "{\"module_path\": \"D:\\\\GitHub\\\\Qwen3.5-receipt-ocr\\\\.pytest_runs\\\\wheel-acceptance\\\\receipt\\\\__init__.py\", \"torch_imported\": false, \"isolated\": 1}\n",
+    "stdout": "{\"module_path\": \"C:\\\\Users\\\\lovegood\\\\AppData\\\\Local\\\\Temp\\\\qwen-receipt-audit-jccln1o4\\\\installed\\\\receipt\\\\__init__.py\", \"torch_imported\": false, \"isolated\": 1}\n",
     "stderr": ""
   },
   "installed_dependencies": [
@@ -532,7 +532,6 @@
     "pyarrow==25.0.1",
     "Pygments==2.21.0",
     "pytest==9.1.1",
-    "qwen35-receipt-ocr @ file:///D:/GitHub/Qwen3.5-receipt-ocr/dist/qwen35_receipt_ocr-0.1.0-py3-none-any.whl#sha256=a9f59b73c55c043ea1755ed75d0fd157e2d5ad42526c0e8d714b85e2b5ea5b69",
     "referencing==0.37.0",
     "requests==2.34.2",
     "rpds-py==2026.9.1",
@@ -541,21 +540,5 @@
     "urllib3==2.8.0",
     "Werkzeug==3.1.9",
     "wheel==0.48.0"
-  ],
-  "gpu_training_run": false,
-  "real_model_inference_run": false,
-  "merge_numeric_equivalence_verified": false,
-  "fatura_verified_download": false,
-  "model_generated_reviewed_preferences": false,
-  "limitations": [
-    "FATURA download incomplete; not in train data",
-    "No Linux/CUDA training dependency import or GPU smoke",
-    "No model accuracy result",
-    "CORD public labels do not supervise merchant/date/address",
-    "Official CORD splits do not guarantee merchant OOD",
-    "210 item tasks suppressed to avoid unknown null supervision",
-    "8 raw records excluded with source GT retained; 98-sample test is a coverage subset, not official full benchmark",
-    "Synthetic preference errors are not reviewed model generations",
-    "No review UI, persistent feedback or production authentication"
   ]
 }

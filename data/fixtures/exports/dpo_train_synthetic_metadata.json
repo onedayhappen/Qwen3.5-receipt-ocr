@@ -4,7 +4,7 @@
   "purpose": "cpu_regression",
   "synthetic_pairs": 8,
   "synthetic_source_pairs": 8,
-  "limitation": "synthetic_negatives 是工程错误注入，不等于真实模型偏好；source-reviewed 不等于本轮人工双审",
+  "limitation": "合成偏好对使用规则构造的负例，审定来源见 chosen_review_source。",
   "filtered": {},
   "pair_metadata": [
     {

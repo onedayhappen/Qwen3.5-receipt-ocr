@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FATURA 转换命令；未安装时只引导当前独立仓库 src。"""
+"""转换 FATURA 数据并生成票据清单。"""
 import sys
 from pathlib import Path
 

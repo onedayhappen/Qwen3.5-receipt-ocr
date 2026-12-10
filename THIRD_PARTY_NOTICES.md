@@ -1,8 +1,6 @@
 # Third-Party Notices
 
-This project is an independent derivative work. Portions of the source code are
-derived from the upstream projects listed below. Their copyright notices and
-license terms are reproduced here as required by their licenses.
+Copyright, license terms, and modification records for third-party components.
 
 ---
 
@@ -11,11 +9,10 @@ license terms are reproduced here as required by their licenses.
 - **Project:** Qwen-VL-Series-Finetune
 - **Copyright:** Copyright (c) 2024 Yuxuan Zhang, Xingyu Liu
 - **Source:** https://github.com/2U1/Qwen-VL-Series-Finetune
-- **License:** Apache License, Version 2.0 (full text in [`LICENSE`](LICENSE))
-- **Upstream snapshot:** `fff1851`
+- **License:** [Apache License, Version 2.0](licenses/Apache-2.0.txt)
+- **Reference revision:** `fff1851`
 
-The following files contain code derived from this project and remain under the
-Apache License, Version 2.0:
+The Apache License, Version 2.0 applies to the following files.
 
 ```
 src/model/load_model.py
@@ -49,17 +46,14 @@ src/trainer/grpo_trainer.py
 
 ---
 
-## Scope of this project's MIT license
+## MIT license
 
-Everything **not** listed under a third-party notice above — including the
-receipt business layer in `src/receipt/`, `src/serve/`, `configs/`, `scripts/`,
-`tests/` and `tools/` — is original work released under the MIT license; see
-[`LICENSE`](LICENSE).
+The repository's MIT license covers the receipt application in `src/receipt/`
+and `src/serve/`, along with `configs/`, `scripts/`, `tests/`, and `tools/`.
+The license text is in [LICENSE](LICENSE).
 
-The MIT license of this repository does **not** relicense the
-Qwen-VL-Series-Finetune derived files listed above. Those files remain governed
-by the Apache License, Version 2.0, and this notice must be retained in
-redistributions and derivative works.
+Redistributions and derivative works of the Apache-2.0 files listed above
+must retain the applicable notices.
 
 ---
 
@@ -72,9 +66,9 @@ card. Original receipt images are not distributed in this repository.
 
 ---
 
-## Historical source snapshot
+## Design reference
 
-An earlier internal snapshot of this project's business design was adapted from
-`qwen-receipt-ocr` (MIT, Copyright (c) 2026 Dr.AlexLiu, snapshot `cbcabfe`).
-That work is by the same copyright holder as this repository, so it is covered
-by the root [`LICENSE`](LICENSE) and is not restated here.
+- **Project:** `qwen-receipt-ocr`
+- **Copyright:** Copyright (c) 2026 Dr.AlexLiu
+- **Reference revision:** `cbcabfe`
+- **License:** [MIT](LICENSE)
